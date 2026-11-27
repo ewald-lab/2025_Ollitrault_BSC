@@ -1075,15 +1075,15 @@ def _(
         width=_fig_4a.layout.width, height=_fig_4a.layout.height, scale=4
     )
 
-    # ── Figure S9: profiles aggregated at the compound level (Level 6) ───────────
-    _fig_s9 = _make_umap_panel(df_umap_level6, _legend_inside=False)
+    # ── Figure S7: profiles aggregated at the compound level (Level 6) ───────────
+    _fig_s7 = _make_umap_panel(df_umap_level6, _legend_inside=False)
     pio.write_image(
-        _fig_s9,
-        str(figure_dir / "Figure_S9.png"),
-        width=_fig_s9.layout.width, height=_fig_s9.layout.height, scale=4
+        _fig_s7,
+        str(figure_dir / "Figure_S7.png"),
+        width=_fig_s7.layout.width, height=_fig_s7.layout.height, scale=4
     )
 
-    mo.vstack([_fig_4a, _fig_s9])
+    mo.vstack([_fig_4a, _fig_s7])
     return
 
 

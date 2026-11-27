@@ -57,9 +57,12 @@ def _(Path):
     figure_output_dir = project_root / "modules/07_downstream_analysis/figures"
     downloads_dir = Path.home() / "Downloads"
 
+    # Harmony batch-corrected BSC profiles: the models were trained on the
+    # batch-corrected OASIS profiles (modules/05), so predictions must be made
+    # in the same corrected space (notebook 9 uses the corrected OASIS file).
     level6_bsc_path = (
         project_root
-        / "modules/03_postprocessing/outputs/level6_bsc_selected_features_filtered.parquet"
+        / "modules/05_batch_correction_bsc_axiom/outputs/level6_bsc_selected_features_batch.parquet"
     )
     bsc_annotation_path = (
         project_root
@@ -1472,7 +1475,7 @@ def _(
 ):
     _figure_path = (
         figure_output_dir
-        / "Figure_S8_A.png"
+        / "Figure_S10_A.png"
     )
     _download_path = (
         downloads_dir

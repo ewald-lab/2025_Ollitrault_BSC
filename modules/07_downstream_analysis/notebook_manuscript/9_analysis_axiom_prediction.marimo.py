@@ -769,7 +769,7 @@ def _(
 ):
     _figure_path = (
         figure_output_dir
-        / "Figure_S8_B.png"
+        / "Figure_S10_B.png"
     )
     _download_path = (
         downloads_dir

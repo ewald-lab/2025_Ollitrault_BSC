@@ -1130,6 +1130,7 @@ def _(mo):
 def _(
     cp_channel_categories,
     df_bsc_all_pod_annotations,
+    df_bsc_annotations,
     df_bsc_cp_pod_all_featurewise,
     df_bsc_ldh_pod,
     df_bsc_mtt_pod,
@@ -1210,8 +1211,16 @@ def _(
         .to_dict()
     )
 
+    # Index on every compound that was tested (13 botanicals + 85 constituents),
+    # not just those with a curve fit surviving QC. Compounds with no passing fit
+    # in any assay (e.g. ginsenoside Rc) are inactive and must still be listed.
+    _tested_cpd_ids = set(df_level6_bsc["Metadata_compound"]) & (
+        set(df_bsc_annotations["Metadata_compound"].dropna())
+        | set(dic_botanicals_scode_name)
+    )
     _all_cpd_ids = (
-        set(_cp_pac_series.index)
+        _tested_cpd_ids
+        | set(_cp_pac_series.index)
         | set(_mtt_series.index)
         | set(_ldh_series.index)
     )
@@ -1237,7 +1246,7 @@ def _(
     )
 
     _df_table["Below threshold"] = _df_table["Compound ID"].apply(
-        lambda _c: "✗" if _c in _all_compounds_fw and _c not in _valid else ""
+        lambda _c: "" if _c in _valid else "✗"
     )
 
     _cat_pac_cols = [
